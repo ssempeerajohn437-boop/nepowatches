@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Bag | NEPOWATCHES</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <small>NEPOWATCHES</small>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="watches.html">Watches</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Owner</a>
+    </nav>
+
+    <a href="cart.html" class="cart">
+        Shopping Bag (<span class="cart-count">0</span>)
+    </a>
+</header>
+
+<main class="section products">
+
+    <h2>Your Shopping Bag</h2>
+
+    <p class="subtitle">
+        Review your selected products.
+    </p>
+
+    <div class="cart-layout">
+
+        <section class="cart-items">
+            <div id="cartItems"></div>
+        </section>
+
+        <aside class="cart-summary">
+
+            <h3>Order Summary</h3>
+
+            <p>
+                Total:
+                <strong id="cartTotal">UGX 0</strong>
+            </p>
+
+            <label>Your Name</label>
+            <input type="text" id="buyerName"
+                   placeholder="Enter your name">
+
+            <label>Phone Number</label>
+            <input type="tel" id="buyerPhone"
+                   placeholder="Enter your phone number">
+<label for="orderMethod">Choose How You Want to Receive Your Order</label>
+
+<select id="orderMethod" required>
+    <option value="">-- Select an Option --</option>
+    <option value="Shop Pickup">I will pick it up from the shop</option>
+    <option value="Home Delivery">I want home delivery</option>
+</select>
+
+<div id="deliveryLocationBox" class="hidden">
+    <label for="buyerLocation">Enter Your Delivery Location</label>
+    <input
+        type="text"
+        id="buyerLocation"
+        placeholder="Enter your address or location">
+</div>
+
+<p id="pickupMessage" class="hidden">
+    You have selected shop pickup.
+    Please collect your order from NEPOWATCHES,
+    Muto Complex, Room 39, Masaka.
+</p>
+            
+
+            <button class="btn" id="checkoutButton">
+                Checkout with WhatsApp
+            </button>
+
+            <p id="checkoutFeedback"></p>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>NEPOWATCHES | Timeless Style. Luxury Design.</p>
+    <p>© <span id="year"></span> NEPOWATCHES.</p>
+</footer>
+</body>
+</html>
