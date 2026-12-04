@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | NEPOWATCHES</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <small>NEPOWATCHES</small>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="watches.html">Watches</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="cart.html">Shopping Bag</a>
+    </nav>
+
+    <button id="logoutButton" class="cart">
+        Log Out
+    </button>
+
+</header>
+
+<main class="section products">
+
+    <div class="owner-wrap">
+
+        <h2>NEPOWATCHES Owner Dashboard</h2>
+
+        <p class="subtitle">
+            Manage your products and customer orders.
+        </p>
+
+        <!-- OWNER LOGIN -->
+
+        <section id="ownerLogin"
+                 class="login-panel">
+
+            <h3>Owner Login</h3>
+
+            <form id="ownerLoginForm">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="ownerPassword"
+                    placeholder="Enter owner password"
+                    required
+                >
+
+                <button class="btn" type="submit">
+                    Open Dashboard
+                </button>
+
+                <p id="loginError"></p>
+
+            </form>
+
+            <p class="admin-note">
+                Demo password: nepo2026
+            </p>
+
+        </section>
+
+        <!-- DASHBOARD -->
+
+        <section id="ownerDashboard"
+                 class="hidden">
+
+            <div class="admin-stats">
+<div class="stat-card">
+    <h3>Total Sales</h3>
+    <strong id="adminTotalSales">UGX 0</strong>
+    <p>Money from completed orders</p>
+</div>
+
+<div class="stat-card">
+    <h3>Completed Orders</h3>
+    <strong id="adminCompletedCount">0</strong>
+    <p>Successfully completed orders</p>
+</div>
+                <div class="stat-card">
+                    Products
+                    <strong id="adminProductCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    Orders
+                    <strong id="adminOrderCount">0</strong>
+                </div>
+
+            </div>
+
+            <!-- ADD PRODUCT -->
+
+            <section class="admin-panel">
+
+                <h3>Add or Edit Product</h3>
+
+                <form id="productForm"
+                      class="admin-form">
+
+                    <input type="hidden"
+                           id="editProductId">
+
+                    <div>
+                        <label>Product Name</label>
+
+                        <input
+                            type="text"
+                            id="productName"
+                            placeholder="Product name"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Category</label>
+
+                        <select id="productCategory">
+
+                            <option>Watches</option>
+                            <option>Packages</option>
+                            <option>Bracelets</option>
+                            <option>Chains</option>
+                            <option>Bangles</option>
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Price (UGX)</label>
+
+                        <input
+                            type="number"
+                            id="productPrice"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Product Image Path</label>
+
+                        <input
+                            type="text"
+                            id="productImage"
+                            placeholder="pics/watch.jpg"
+                            required
+                        >
+                    </div>
+
+                    <div class="full">
+
+                        <button
+                            class="btn"
+                            id="saveProductButton"
+                            type="submit">
+
+                            Add Product
+
+                        </button>
+
+                        <button
+                            class="small-btn"
+                            id="cancelEdit"
+                            type="button">
+
+                            Clear Form
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- PRODUCT MANAGEMENT -->
+
+            <section class="admin-panel">
+
+                <h3>Manage Products</h3>
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminProducts">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- CUSTOMER ORDERS -->
+
+            <section class="admin-panel">
+
+                <h3>Customer Orders</h3>
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="adminOrders"></tbody>
+</table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>NEPOWATCHES | Owner Dashboard</p>
+
+    <p>
+        © <span id="year"></span> NEPOWATCHES.
+    </p>
+
+</footer>
+
+</body>
+</html>
